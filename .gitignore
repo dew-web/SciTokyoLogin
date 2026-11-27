@@ -31,3 +31,6 @@ dist/
 
 # typescript
 .tsbuildinfo
+
+# packaged zips
+/dist

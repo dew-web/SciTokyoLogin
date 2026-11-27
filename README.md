@@ -1,20 +1,49 @@
-## 入れ方(zip)
+# Science Tokyo Login
 
-https://github.com/dew-web/SciTokyoLogin/releases
+Science Tokyo ポータル (旧東工大ポータル) のマトリックス認証を自動入力する Chrome 拡張機能です。
 
-↑にアクセスしてSciTokyoLogin.zipをダウンロードする.
-展開したら下のサイトを参考に導入.
+## 入れ方
 
-https://note.com/cute_echium873/n/n997dcf40b3a1
+### Chrome ウェブストアから (おすすめ)
 
-アイコンをクリックしてマトリクス(マトリックス)コードを設定する画面で設定して保存したら使えます.(多分)
-
-### Chrome Web Storeで公開されました！
-
-https://chromewebstore.google.com/detail/eblknihokjjlfmenbkmialajfjhgdncp?utm_source=item-share-cb
+https://chromewebstore.google.com/detail/eblknihokjjlfmenbkmialajfjhgdncp
 
 上記のリンクにアクセスしてインストールするだけで導入できます.
 ウェブストアに最新版が反映されるには2-3日ほどかかりますのでご了承ください.
+
+### zip から
+
+https://github.com/dew-web/SciTokyoLogin/releases
+
+↑にアクセスして zip をダウンロードし、展開したら下のサイトを参考に導入してください.
+
+https://note.com/cute_echium873/n/n997dcf40b3a1
+
+## 使い方
+
+アイコンをクリックして「マトリックス設定を開く」から、マトリックス(マトリクス)コードを入力して保存したら使えます.
+
+## 動作
+
+- `https://portal.nap.gsic.titech.ac.jp/GetAccess/Login*` のページでだけ動きます.
+- 認証方式の選択ページではマトリックス認証を選んで次へ進み、マトリックス認証ページでは指定された座標の文字を入力して送信します.
+- 必要な座標の値が未設定のときや、直前の自動ログインが失敗したと思われるときは自動送信しません (失敗の繰り返しでアカウントがロックされるのを防ぐため).
+
+## プライバシー
+
+- マトリックス表はこのパソコンのブラウザ内 (`chrome.storage.local`) にだけ保存されます. 外部への送信や Google アカウントへの同期はしません.
+- v0.1.x はマトリックス表を `chrome.storage.sync` (Google アカウントに同期される領域) に保存していました. v0.2.0 以降は初回起動時に端末内へ移し、同期側のデータは削除します.
+- 使う権限は `storage` と、ポータルのログインページへのコンテンツスクリプトだけです.
+
+## 開発
+
+ビルド不要です. `extension/` フォルダを `chrome://extensions` の「パッケージ化されていない拡張機能を読み込む」でそのまま読み込めます.
+
+ウェブストア提出用の zip は次で作れます.
+
+```sh
+./scripts/package.sh   # dist/SciTokyoLogin-v<version>.zip ができる
+```
 
 ## 追加検討中の要素
 
