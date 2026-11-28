@@ -5,6 +5,17 @@ const table = document.getElementById("matrix")
 const statusEl = document.getElementById("status")
 const saveButton = document.getElementById("save")
 const resetButton = document.getElementById("reset")
+const syncCheckbox = document.getElementById("sync-enabled")
+const syncNote = document.getElementById("sync-note")
+
+const SYNC_ON_NOTE =
+  "保存した内容は Chrome の同期で Google アカウントに保存され、同じアカウントでログインした他の Chrome にも配られます。"
+const SYNC_OFF_NOTE = "保存した内容はこのパソコンのブラウザ内にのみ保存され、どこにも送信・同期されません。"
+
+function renderSyncNote(enabled) {
+  syncCheckbox.checked = enabled
+  syncNote.textContent = enabled ? SYNC_ON_NOTE : SYNC_OFF_NOTE
+}
 
 let statusTimer = null
 
@@ -97,7 +108,10 @@ saveButton.addEventListener("click", async () => {
 })
 
 resetButton.addEventListener("click", async () => {
-  if (!confirm("保存済みのマトリックスデータを削除します。よろしいですか？")) return
+  const message = syncCheckbox.checked
+    ? "保存済みのマトリックスデータを削除します。同期を使っている他の端末からも削除されます。よろしいですか？"
+    : "保存済みのマトリックスデータを削除します。よろしいですか？"
+  if (!confirm(message)) return
   try {
     await stlClearMatrix()
     writeMatrix(stlEmptyMatrix())
@@ -108,7 +122,32 @@ resetButton.addEventListener("click", async () => {
   }
 })
 
+syncCheckbox.addEventListener("change", async () => {
+  const enabled = syncCheckbox.checked
+  if (
+    !enabled &&
+    !confirm(
+      "同期をオフにすると、保存済みのマトリックスをこの端末だけに移し、Google アカウントからは削除します。\n" +
+        "同期を使っている他の端末では、マトリックスを入力し直す必要があります。よろしいですか？"
+    )
+  ) {
+    syncCheckbox.checked = true
+    return
+  }
+  try {
+    await stlSetSyncEnabled(enabled)
+    renderSyncNote(enabled)
+    writeMatrix((await stlLoadMatrix()) ?? stlEmptyMatrix())
+    showStatus(enabled ? "同期をオンにしました。" : "同期をオフにしました。")
+  } catch (error) {
+    console.error("Error changing sync setting:", error)
+    renderSyncNote(!enabled)
+    showStatus("同期設定の変更に失敗しました。", true)
+  }
+})
+
 buildTable()
+stlIsSyncEnabled().then(renderSyncNote)
 stlLoadMatrix()
   .then((matrix) => {
     if (matrix) writeMatrix(matrix)

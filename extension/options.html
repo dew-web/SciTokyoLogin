@@ -8,9 +8,11 @@
   <body>
     <h1>マトリックス認証の設定</h1>
     <p>下のマトリックス表に認証用のデータを入力してください。各セルに1文字ずつ入力できます。</p>
-    <p class="note">
-      入力した内容はこのパソコンのブラウザ内にのみ保存され、どこにも送信・同期されません。
-    </p>
+    <label class="sync">
+      <input id="sync-enabled" type="checkbox" />
+      Google アカウントで同期する (同じアカウントでログインした他の Chrome でも使えるようにする)
+    </label>
+    <p id="sync-note" class="note"></p>
 
     <div id="status" class="status" hidden></div>
 

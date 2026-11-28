@@ -12,6 +12,12 @@ p {
   font-size: 0.9rem;
 }
 
+.sync {
+  display: block;
+  font-size: 0.9rem;
+  margin-top: 1rem;
+}
+
 .note {
   color: #555;
 }
